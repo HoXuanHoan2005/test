@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tìm bạn đồng hành - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+      }
+
+      .find-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+      }
+
+      .filter-sidebar {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+      }
+
+      .filter-section {
+        margin-bottom: 2rem;
+      }
+
+      .filter-section h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .filter-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .filter-group select:focus,
+      .filter-group input:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .checkbox-item input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+
+      .checkbox-item label {
+        margin: 0;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      .filter-btn {
+        width: 100%;
+        padding: 1rem;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .filter-btn:hover {
+        background: #4f46e5;
+      }
+
+      .clear-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: #6b7280;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: background 0.3s ease;
+      }
+
+      .clear-btn:hover {
+        background: #4b5563;
+      }
+
+      .results-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .results-count {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .sort-dropdown {
+        padding: 0.5rem 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        background: white;
+        font-size: 0.875rem;
+      }
+
+      .buddy-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .buddy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .buddy-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .buddy-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+        border: 3px solid #6366f1;
+      }
+
+      .buddy-info h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .buddy-info .university {
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .buddy-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .stars {
+        color: #fbbf24;
+      }
+
+      .rating-text {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .buddy-content {
+        margin-bottom: 1.5rem;
+      }
+
+      .buddy-bio {
+        color: #6b7280;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .buddy-interests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .interest-tag {
+        background: #f0f9ff;
+        color: #0369a1;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .buddy-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .buddy-stats {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat .number {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #6366f1;
+      }
+
+      .stat .label {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+
+      .buddy-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: #4f46e5;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #6366f1;
+        border: 2px solid #6366f1;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: #6366f1;
+        color: white;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .no-results i {
+        font-size: 4rem;
+        color: #e5e7eb;
+        margin-bottom: 1rem;
+      }
+
+      .no-results h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .no-results p {
+        color: #6b7280;
+        margin-bottom: 2rem;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      .pagination button {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e5e7eb;
+        background: white;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .pagination button:hover {
+        border-color: #6366f1;
+        color: #6366f1;
+      }
+
+      .pagination button.active {
+        background: #6366f1;
+        color: white;
+        border-color: #6366f1;
+      }
+
+      .pagination button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 768px) {
+        .find-container {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+
+        .filter-sidebar {
+          order: 2;
+        }
+
+        .results-section {
+          order: 1;
+        }
+
+        .buddy-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .buddy-avatar {
+          margin: 0 0 1rem 0;
+        }
+
+        .buddy-footer {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .buddy-actions {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>UniMate</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="login.html">Đăng nhập</a></li>
+          <li><a href="find.html" class="active">Tìm bạn đồng hành</a></li>
+          <li><a href="profile.html">Hồ sơ</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+        </ul>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="find-container">
+      <!-- Filter Sidebar -->
+      <div class="filter-sidebar">
+        <div class="filter-section">
+          <h3>Bộ lọc tìm kiếm</h3>
+
+          <div class="filter-group">
+            <label>Mục đích đồng hành</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="study" value="học nhóm" />
+                <label for="study">Học nhóm</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="sports" value="thể thao" />
+                <label for="sports">Thể thao</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="events" value="sự kiện" />
+                <label for="events">Sự kiện</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="travel" value="du lịch" />
+                <label for="travel">Du lịch</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="dining" value="ăn uống" />
+                <label for="dining">Ăn uống</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="shopping" value="shopping" />
+                <label for="shopping">Shopping</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Khu vực</label>
+            <select id="location">
+              <option value="">Tất cả khu vực</option>
+              <option value="hanoi">Hà Nội</option>
+              <option value="hcm">TP. Hồ Chí Minh</option>
+              <option value="danang">Đà Nẵng</option>
+              <option value="cantho">Cần Thơ</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Trường đại học</label>
+            <select id="university">
+              <option value="">Tất cả trường</option>
+              <option value="hust">Đại học Bách Khoa Hà Nội</option>
+              <option value="neu">Đại học Kinh tế Quốc dân</option>
+              <option value="hnu">Đại học Quốc gia Hà Nội</option>
+              <option value="hcmut">Đại học Bách Khoa TP.HCM</option>
+              <option value="ueh">Đại học Kinh tế TP.HCM</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Thời gian rảnh</label>
+            <select id="availability">
+              <option value="">Tất cả thời gian</option>
+              <option value="morning">Buổi sáng</option>
+              <option value="afternoon">Buổi chiều</option>
+              <option value="evening">Buổi tối</option>
+              <option value="weekend">Cuối tuần</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Đánh giá tối thiểu</label>
+            <select id="rating">
+              <option value="">Tất cả đánh giá</option>
+              <option value="4">4 sao trở lên</option>
+              <option value="3">3 sao trở lên</option>
+              <option value="2">2 sao trở lên</option>
+            </select>
+          </div>
+
+          <button class="filter-btn" onclick="applyFilters()">
+            <i class="fas fa-search"></i>
+            Tìm kiếm
+          </button>
+
+          <button class="clear-btn" onclick="clearFilters()">
+            <i class="fas fa-times"></i>
+            Xóa bộ lọc
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="results-section">
+        <div class="results-header">
+          <div class="results-count" id="resultsCount">
+            Tìm thấy 12 bạn đồng hành
+          </div>
+          <select class="sort-dropdown" id="sortBy" onchange="sortResults()">
+            <option value="relevance">Liên quan nhất</option>
+            <option value="rating">Đánh giá cao nhất</option>
+            <option value="newest">Mới nhất</option>
+            <option value="name">Tên A-Z</option>
+          </select>
+        </div>
+
+        <div id="buddyResults">
+          <!-- Buddy Card 1 -->
+          <div class="buddy-card" onclick="viewBuddyDetail(1)">
+            <div class="buddy-header">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                alt="Nguyễn Thị B"
+                class="buddy-avatar"
+              />
+              <div class="buddy-info">
+                <h3>Nguyễn Thị B</h3>
+                <p class="university">Đại học Kinh tế Quốc dân</p>
+                <div class="buddy-rating">
+                  <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <span class="rating-text">4.9 (23 đánh giá)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="buddy-content">
+              <p class="buddy-bio">
+                Xin chào! Tôi là sinh viên năm 2 ngành Kinh tế. Tôi thích học
+                nhóm và chia sẻ kiến thức với mọi người. Rất mong được đồng hành
+                cùng các bạn trong các hoạt động học tập và giải trí!
+              </p>
+
+              <div class="buddy-interests">
+                <span class="interest-tag">Học nhóm</span>
+                <span class="interest-tag">Ăn uống</span>
+                <span class="interest-tag">Sự kiện</span>
+              </div>
+            </div>
+
+            <div class="buddy-footer">
+              <div class="buddy-stats">
+                <div class="stat">
+                  <div class="number">15</div>
+                  <div class="label">Hoạt động</div>
+                </div>
+                <div class="stat">
+                  <div class="number">8</div>
+                  <div class="label">Bạn đồng hành</div>
+                </div>
+              </div>
+
+              <div class="buddy-actions">
+                <button
+                  class="btn-primary"
+                  onclick="event.stopPropagation(); sendInvitation(1)"
+                >
+                  <i class="fas fa-paper-plane"></i>
+                  Gửi lời mời
+                </button>
+                <button
+                  class="btn-secondary"
+                  onclick="event.stopPropagation(); startChat(1)"
+                >
+                  <i class="fas fa-comment"></i>
+                  Nhắn tin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buddy Card 2 -->
+          <div class="buddy-card" onclick="viewBuddyDetail(2)">
+            <div class="buddy-header">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+                alt="Lê Văn C"
+                class="buddy-avatar"
+              />
+              <div class="buddy-info">
+                <h3>Lê Văn C</h3>
+                <p class="university">Đại học Bách Khoa Hà Nội</p>
+                <div class="buddy-rating">
+                  <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                  <span class="rating-text">4.2 (18 đánh giá)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="buddy-content">
+              <p class="buddy-bio">
+                Chào các bạn! Tôi là sinh viên năm 3 ngành Công nghệ thông tin.
+                Tôi đam mê thể thao và công nghệ. Thích chơi bóng đá, chạy bộ và
+                tham gia các sự kiện công nghệ.
+              </p>
+
+              <div class="buddy-interests">
+                <span class="interest-tag">Thể thao</span>
+                <span class="interest-tag">Sự kiện</span>
+                <span class="interest-tag">Du lịch</span>
+              </div>
+            </div>
+
+            <div class="buddy-footer">
+              <div class="buddy-stats">
+                <div class="stat">
+                  <div class="number">22</div>
+                  <div class="label">Hoạt động</div>
+                </div>
+                <div class="stat">
+                  <div class="number">12</div>
+                  <div class="label">Bạn đồng hành</div>
+                </div>
+              </div>
+
+              <div class="buddy-actions">
+                <button
+                  class="btn-primary"
+                  onclick="event.stopPropagation(); sendInvitation(2)"
+                >
+                  <i class="fas fa-paper-plane"></i>
+                  Gửi lời mời
+                </button>
+                <button
+                  class="btn-secondary"
+                  onclick="event.stopPropagation(); startChat(2)"
+                >
+                  <i class="fas fa-comment"></i>
+                  Nhắn tin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buddy Card 3 -->
+          <div class="buddy-card" onclick="viewBuddyDetail(3)">
+            <div class="buddy-header">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face"
+                alt="Phạm Thị D"
+                class="buddy-avatar"
+              />
+              <div class="buddy-info">
+                <h3>Phạm Thị D</h3>
+                <p class="university">Đại học Quốc gia Hà Nội</p>
+                <div class="buddy-rating">
+                  <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <span class="rating-text">4.8 (31 đánh giá)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="buddy-content">
+              <p class="buddy-bio">
+                Hello! Tôi là sinh viên năm 4 ngành Ngoại ngữ. Tôi thích khám
+                phá ẩm thực và du lịch. Mong được chia sẻ những trải nghiệm thú
+                vị với các bạn!
+              </p>
+
+              <div class="buddy-interests">
+                <span class="interest-tag">Ăn uống</span>
+                <span class="interest-tag">Du lịch</span>
+                <span class="interest-tag">Shopping</span>
+              </div>
+            </div>
+
+            <div class="buddy-footer">
+              <div class="buddy-stats">
+                <div class="stat">
+                  <div class="number">28</div>
+                  <div class="label">Hoạt động</div>
+                </div>
+                <div class="stat">
+                  <div class="number">15</div>
+                  <div class="label">Bạn đồng hành</div>
+                </div>
+              </div>
+
+              <div class="buddy-actions">
+                <button
+                  class="btn-primary"
+                  onclick="event.stopPropagation(); sendInvitation(3)"
+                >
+                  <i class="fas fa-paper-plane"></i>
+                  Gửi lời mời
+                </button>
+                <button
+                  class="btn-secondary"
+                  onclick="event.stopPropagation(); startChat(3)"
+                >
+                  <i class="fas fa-comment"></i>
+                  Nhắn tin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button onclick="changePage(-1)" disabled>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="active">1</button>
+          <button onclick="changePage(1)">2</button>
+          <button onclick="changePage(1)">3</button>
+          <button onclick="changePage(1)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample data for filtering
+      const buddyData = [
+        {
+          id: 1,
+          name: "Nguyễn Thị B",
+          university: "Đại học Kinh tế Quốc dân",
+          rating: 4.9,
+          interests: ["học nhóm", "ăn uống", "sự kiện"],
+          activities: 15,
+          buddies: 8,
+        },
+        {
+          id: 2,
+          name: "Lê Văn C",
+          university: "Đại học Bách Khoa Hà Nội",
+          rating: 4.2,
+          interests: ["thể thao", "sự kiện", "du lịch"],
+          activities: 22,
+          buddies: 12,
+        },
+        {
+          id: 3,
+          name: "Phạm Thị D",
+          university: "Đại học Quốc gia Hà Nội",
+          rating: 4.8,
+          interests: ["ăn uống", "du lịch", "shopping"],
+          activities: 28,
+          buddies: 15,
+        },
+      ];
+
+      function applyFilters() {
+        const selectedInterests = Array.from(
+          document.querySelectorAll('input[type="checkbox"]:checked')
+        ).map((cb) => cb.value);
+        const location = document.getElementById("location").value;
+        const university = document.getElementById("university").value;
+        const availability = document.getElementById("availability").value;
+        const minRating = document.getElementById("rating").value;
+
+        // Filter logic would go here
+        console.log("Applying filters:", {
+          interests: selectedInterests,
+          location,
+          university,
+          availability,
+          minRating,
+        });
+
+        // Show loading
+        const resultsDiv = document.getElementById("buddyResults");
+        resultsDiv.innerHTML =
+          '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #6366f1;"></i></div>';
+
+        // Simulate API call
+        setTimeout(() => {
+          // In real app, this would filter the actual data
+          updateResultsCount(buddyData.length);
+        }, 1000);
+      }
+
+      function clearFilters() {
+        // Clear all checkboxes
+        document
+          .querySelectorAll('input[type="checkbox"]')
+          .forEach((cb) => (cb.checked = false));
+
+        // Clear all selects
+        document
+          .querySelectorAll("select")
+          .forEach((select) => (select.selectedIndex = 0));
+
+        // Reset results
+        applyFilters();
+      }
+
+      function sortResults() {
+        const sortBy = document.getElementById("sortBy").value;
+        console.log("Sorting by:", sortBy);
+
+        // Sort logic would go here
+        // For demo, just show a message
+        alert(`Đã sắp xếp theo: ${sortBy}`);
+      }
+
+      function updateResultsCount(count) {
+        document.getElementById(
+          "resultsCount"
+        ).textContent = `Tìm thấy ${count} bạn đồng hành`;
+      }
+
+      function viewBuddyDetail(buddyId) {
+        window.location.href = `buddy.html?id=${buddyId}`;
+      }
+
+      function sendInvitation(buddyId) {
+        const buddy = buddyData.find((b) => b.id === buddyId);
+        if (buddy) {
+          alert(`Đã gửi lời mời đồng hành đến ${buddy.name}!`);
+        }
+      }
+
+      function startChat(buddyId) {
+        const buddy = buddyData.find((b) => b.id === buddyId);
+        if (buddy) {
+          alert(`Bắt đầu chat với ${buddy.name}!`);
+          window.location.href = "chat.html";
+        }
+      }
+
+      function changePage(direction) {
+        // Pagination logic would go here
+        console.log("Changing page:", direction);
+      }
+
+      // Mobile navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active");
+          });
+        }
+      });
+
+      // Initialize with default results
+      updateResultsCount(buddyData.length);
+    </script>
+  </body>
+</html>

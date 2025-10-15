@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .auth-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        padding: 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .auth-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,0 1000,1000"/></svg>');
+        background-size: cover;
+        animation: float 20s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+      }
+
+      .auth-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 3rem;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        z-index: 1;
+        animation: slideInUp 0.8s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .auth-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .auth-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #6366f1;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .auth-logo:hover {
+        transform: scale(1.05);
+      }
+
+      .auth-logo i {
+        margin-right: 0.75rem;
+        font-size: 3rem;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .auth-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+        background: linear-gradient(135deg, #1f2937, #374151);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .auth-subtitle {
+        color: #6b7280;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .form-group {
+        margin-bottom: 1.75rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 1rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 1.25rem 1rem 1.25rem 3.5rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        background: white;
+        transform: translateY(-2px);
+      }
+
+      .form-group .input-group {
+        position: relative;
+      }
+
+      .form-group .input-group i {
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+
+      .form-group input:focus + .input-group i,
+      .form-group .input-group i {
+        color: #6366f1;
+      }
+
+      .btn-auth {
+        width: 100%;
+        padding: 1.25rem;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-auth::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .btn-auth:hover::before {
+        left: 100%;
+      }
+
+      .btn-auth:hover {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn-auth:active {
+        transform: translateY(-1px);
+      }
+
+      .auth-footer {
+        text-align: center;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(229, 231, 235, 0.5);
+      }
+
+      .auth-footer p {
+        color: #6b7280;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .auth-footer a {
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid #6366f1;
+        border-radius: 25px;
+        display: inline-block;
+        transition: all 0.3s ease;
+        background: rgba(99, 102, 241, 0.05);
+      }
+
+      .auth-footer a:hover {
+        background: #6366f1;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+      }
+
+      .error-message {
+        color: #ef4444;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        font-weight: 500;
+      }
+
+      .success-message {
+        color: #10b981;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        font-weight: 500;
+      }
+
+      .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .remember-forgot label {
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        margin: 0;
+        color: #6b7280;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .remember-forgot label:hover {
+        color: #374151;
+      }
+
+      .remember-forgot input[type="checkbox"] {
+        margin-right: 0.75rem;
+        width: 18px;
+        height: 18px;
+        accent-color: #6366f1;
+      }
+
+      .remember-forgot a {
+        color: #6366f1;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .remember-forgot a:hover {
+        text-decoration: underline;
+        color: #4f46e5;
+      }
+
+      .social-login {
+        margin-top: 2.5rem;
+      }
+
+      .social-login p {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+        position: relative;
+        font-weight: 500;
+      }
+
+      .social-login p::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+        z-index: 1;
+      }
+
+      .social-login p span {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 0 1.5rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #6b7280;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        backdrop-filter: blur(10px);
+      }
+
+      .social-btn:hover {
+        border-color: #6366f1;
+        color: #6366f1;
+        background: rgba(99, 102, 241, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.15);
+      }
+
+      .social-btn i {
+        margin-right: 0.75rem;
+        font-size: 1.1rem;
+      }
+
+      .demo-hint {
+        background: linear-gradient(
+          135deg,
+          rgba(251, 191, 36, 0.1),
+          rgba(245, 158, 11, 0.1)
+        );
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        border-radius: 15px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .demo-hint p {
+        color: #92400e;
+        font-size: 0.9rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .demo-hint strong {
+        color: #b45309;
+      }
+
+      @media (max-width: 768px) {
+        .auth-card {
+          margin: 1rem;
+          padding: 2rem;
+          max-width: 400px;
+        }
+
+        .auth-logo {
+          font-size: 2rem;
+        }
+
+        .auth-logo i {
+          font-size: 2.5rem;
+        }
+
+        .auth-title {
+          font-size: 1.75rem;
+        }
+
+        .social-buttons {
+          flex-direction: column;
+        }
+
+        .remember-forgot {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .auth-card {
+          margin: 0.5rem;
+          padding: 1.5rem;
+        }
+
+        .auth-logo {
+          font-size: 1.75rem;
+        }
+
+        .auth-logo i {
+          font-size: 2rem;
+        }
+
+        .auth-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <i class="fas fa-users"></i>
+            <span>UniMate</span>
+          </div>
+          <h1 class="auth-title">Đăng nhập</h1>
+          <p class="auth-subtitle">Chào mừng bạn quay trở lại UniMate!</p>
+        </div>
+
+        <!-- Demo Credentials Hint -->
+        <div class="demo-hint">
+          <p>
+            <strong>Demo:</strong> Email: demo@unimate.vn | Mật khẩu: demo123
+          </p>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Nhập email của bạn"
+                required
+              />
+            </div>
+            <div class="error-message" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Nhập mật khẩu"
+                required
+              />
+            </div>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+
+          <div class="remember-forgot">
+            <label>
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              Ghi nhớ đăng nhập
+            </label>
+            <a href="#" onclick="showForgotPassword()">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-auth">
+            <i class="fas fa-sign-in-alt"></i>
+            Đăng nhập
+          </button>
+        </form>
+
+        <div class="social-login">
+          <p><span>Hoặc đăng nhập bằng</span></p>
+          <div class="social-buttons">
+            <a href="#" class="social-btn">
+              <i class="fab fa-google"></i>
+              Google
+            </a>
+            <a href="#" class="social-btn">
+              <i class="fab fa-facebook"></i>
+              Facebook
+            </a>
+          </div>
+        </div>
+
+        <div class="auth-footer">
+          <p>Chưa có tài khoản UniMate?</p>
+          <a href="register.html">Tạo tài khoản mới</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal" style="display: none">
+      <div class="modal-content" style="max-width: 400px">
+        <span class="close" onclick="closeForgotPassword()">&times;</span>
+        <h2>Quên mật khẩu</h2>
+        <p>Nhập email của bạn để nhận liên kết đặt lại mật khẩu.</p>
+        <form id="forgotPasswordForm">
+          <div class="form-group">
+            <label for="resetEmail">Email</label>
+            <input
+              type="email"
+              id="resetEmail"
+              name="resetEmail"
+              placeholder="Nhập email của bạn"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-auth">Gửi liên kết đặt lại</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Form validation
+      function validateForm() {
+        let isValid = true;
+
+        // Clear previous errors
+        document.querySelectorAll(".error-message").forEach((error) => {
+          error.textContent = "";
+        });
+
+        // Validate email
+        const email = document.getElementById("email").value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+          document.getElementById("emailError").textContent =
+            "Vui lòng nhập email";
+          isValid = false;
+        } else if (!emailRegex.test(email)) {
+          document.getElementById("emailError").textContent =
+            "Email không hợp lệ";
+          isValid = false;
+        }
+
+        // Validate password
+        const password = document.getElementById("password").value;
+        if (!password) {
+          document.getElementById("passwordError").textContent =
+            "Vui lòng nhập mật khẩu";
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      // Form submission
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (validateForm()) {
+            // Show loading
+            const submitBtn = this.querySelector(".btn-auth");
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML =
+              '<i class="fas fa-spinner fa-spin"></i> Đang đăng nhập...';
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+              // Auto success for any valid input
+              const email = document.getElementById("email").value;
+              const password = document.getElementById("password").value;
+
+              if (email && password) {
+                alert("Đăng nhập thành công!");
+                window.location.href = "profile.html";
+              } else {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+              }
+            }, 1500);
+          }
+        });
+
+      // Forgot password functions
+      function showForgotPassword() {
+        document.getElementById("forgotPasswordModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeForgotPassword() {
+        document.getElementById("forgotPasswordModal").style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      // Close modal when clicking outside
+      window.addEventListener("click", function (event) {
+        const modal = document.getElementById("forgotPasswordModal");
+        if (event.target === modal) {
+          closeForgotPassword();
+        }
+      });
+
+      // Forgot password form submission
+      document
+        .getElementById("forgotPasswordForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const submitBtn = this.querySelector(".btn-auth");
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            alert("Liên kết đặt lại mật khẩu đã được gửi đến email của bạn!");
+            closeForgotPassword();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }, 2000);
+        });
+
+      // Social login handlers
+      document.querySelectorAll(".social-btn").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const platform = this.textContent.trim();
+          alert(`Đăng nhập bằng ${platform} sẽ được triển khai sớm!`);
+        });
+      });
+
+      // Demo credentials hint
+      document.addEventListener("DOMContentLoaded", function () {
+        // Demo credentials are now visible in the UI
+        // No need for placeholder hints
+      });
+    </script>
+  </body>
+</html>

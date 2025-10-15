@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Về chúng tôi - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+      }
+
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .about-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        color: white;
+      }
+
+      .about-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .about-hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .about-section {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin-bottom: 3rem;
+      }
+
+      .about-text h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .about-text p {
+        color: #6b7280;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-image {
+        text-align: center;
+      }
+
+      .about-card {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        padding: 3rem;
+        border-radius: 20px;
+        text-align: center;
+      }
+
+      .about-card i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #fbbf24;
+      }
+
+      .about-card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .team-section {
+        margin-bottom: 3rem;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .team-member {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .team-member:hover {
+        transform: translateY(-5px);
+      }
+
+      .team-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 1rem;
+        border: 4px solid #6366f1;
+      }
+
+      .team-member h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .team-member .role {
+        color: #6366f1;
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .team-member p {
+        color: #6b7280;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .values-section {
+        margin-bottom: 3rem;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .value-item {
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .value-item i {
+        font-size: 3rem;
+        color: #6366f1;
+        margin-bottom: 1rem;
+      }
+
+      .value-item h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .value-item p {
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      .contact-section {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border-radius: 15px;
+      }
+
+      .contact-item i {
+        font-size: 1.5rem;
+        color: #6366f1;
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contact-item h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .contact-item p {
+        color: #6b7280;
+        margin: 0;
+      }
+
+      .contact-form {
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .btn-submit {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        width: 100%;
+      }
+
+      .btn-submit:hover {
+        background: #4f46e5;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .social-link {
+        width: 50px;
+        height: 50px;
+        background: #6366f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
+
+      .social-link:hover {
+        background: #4f46e5;
+      }
+
+      .stats-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-item .number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #fbbf24;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-item .label {
+        font-size: 1.125rem;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        .about-container {
+          padding: 1rem;
+        }
+
+        .about-hero {
+          padding: 2rem 1rem;
+        }
+
+        .about-hero h1 {
+          font-size: 2rem;
+        }
+
+        .about-content,
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .about-section {
+          padding: 2rem;
+        }
+
+        .team-grid,
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>UniMate</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="login.html">Đăng nhập</a></li>
+          <li><a href="find.html">Tìm bạn đồng hành</a></li>
+          <li><a href="profile.html">Hồ sơ</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="about.html" class="active">Về chúng tôi</a></li>
+        </ul>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="about-container">
+      <!-- Hero Section -->
+      <div class="about-hero">
+        <h1>Về UniMate</h1>
+        <p>
+          Nền tảng kết nối sinh viên với dịch vụ thuê bạn đồng hành chuyên
+          nghiệp, tạo ra những trải nghiệm học tập và phát triển bản thân ý
+          nghĩa.
+        </p>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="number">500+</div>
+            <div class="label">Sinh viên đã tham gia</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">1000+</div>
+            <div class="label">Hoạt động đồng hành</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">4.8/5</div>
+            <div class="label">Đánh giá trung bình</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">15+</div>
+            <div class="label">Trường đại học</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="about-section">
+        <h2 class="section-title">Câu chuyện của chúng tôi</h2>
+
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Sứ mệnh</h3>
+            <p>
+              UniMate được thành lập với sứ mệnh kết nối sinh viên và tạo ra một
+              cộng đồng hỗ trợ lẫn nhau trong hành trình học tập. Chúng tôi tin
+              rằng mọi sinh viên đều xứng đáng có người đồng hành để cùng nhau
+              phát triển và đạt được mục tiêu.
+            </p>
+
+            <h3>Tầm nhìn</h3>
+            <p>
+              Trở thành nền tảng hàng đầu tại Việt Nam trong việc kết nối sinh
+              viên với dịch vụ đồng hành chuyên nghiệp, góp phần xây dựng một
+              thế hệ sinh viên tự tin, năng động và có kỹ năng xã hội tốt.
+            </p>
+          </div>
+
+          <div class="about-image">
+            <div class="about-card">
+              <i class="fas fa-graduation-cap"></i>
+              <h3>Học tập cùng nhau</h3>
+              <p>Kết nối và phát triển</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values Section -->
+      <div class="about-section">
+        <h2 class="section-title">Giá trị cốt lõi</h2>
+
+        <div class="values-grid">
+          <div class="value-item">
+            <i class="fas fa-shield-alt"></i>
+            <h4>An toàn & Tin cậy</h4>
+            <p>
+              Chúng tôi cam kết đảm bảo an toàn và tin cậy cho tất cả người dùng
+              thông qua hệ thống xác minh danh tính và đánh giá uy tín.
+            </p>
+          </div>
+
+          <div class="value-item">
+            <i class="fas fa-heart"></i>
+            <h4>Phi Tình Cảm</h4>
+            <p>
+              Dịch vụ của chúng tôi tập trung hoàn toàn vào việc đồng hành và hỗ
+              trợ học tập, không liên quan đến tình cảm cá nhân.
+            </p>
+          </div>
+
+          <div class="value-item">
+            <i class="fas fa-users"></i>
+            <h4>Cộng Đồng</h4>
+            <p>
+              Xây dựng một cộng đồng sinh viên đoàn kết, hỗ trợ lẫn nhau và cùng
+              nhau phát triển.
+            </p>
+          </div>
+
+          <div class="value-item">
+            <i class="fas fa-star"></i>
+            <h4>Chất Lượng</h4>
+            <p>
+              Luôn đảm bảo chất lượng dịch vụ cao nhất và trải nghiệm tốt nhất
+              cho người dùng.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Section -->
+      <div class="about-section team-section">
+        <h2 class="section-title">Đội ngũ phát triển UniMate</h2>
+
+        <div class="team-grid">
+          <div class="team-member">
+            <img
+              src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=120&h=120&fit=crop&crop=face"
+              alt="Nguyễn Văn A"
+              class="team-avatar"
+            />
+            <h4>Nguyễn Văn A</h4>
+            <p class="role">CEO & Founder</p>
+            <p>
+              Sinh viên năm 4 ngành Công nghệ thông tin tại Đại học Bách Khoa Hà
+              Nội. Có kinh nghiệm 3 năm trong lĩnh vực phát triển web và ứng
+              dụng di động.
+            </p>
+          </div>
+
+          <div class="team-member">
+            <img
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face"
+              alt="Nguyễn Thị B"
+              class="team-avatar"
+            />
+            <h4>Nguyễn Thị B</h4>
+            <p class="role">CTO</p>
+            <p>
+              Sinh viên năm 3 ngành Kinh tế tại Đại học Kinh tế Quốc dân. Chuyên
+              gia về UX/UI design và có đam mê với công nghệ.
+            </p>
+          </div>
+
+          <div class="team-member">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"
+              alt="Lê Văn C"
+              class="team-avatar"
+            />
+            <h4>Lê Văn C</h4>
+            <p class="role">Marketing Manager</p>
+            <p>
+              Sinh viên năm 2 ngành Marketing tại Đại học Quốc gia Hà Nội. Có
+              kinh nghiệm trong việc xây dựng thương hiệu và quảng cáo.
+            </p>
+          </div>
+
+          <div class="team-member">
+            <img
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face"
+              alt="Phạm Thị D"
+              class="team-avatar"
+            />
+            <h4>Phạm Thị D</h4>
+            <p class="role">Community Manager</p>
+            <p>
+              Sinh viên năm 4 ngành Ngoại ngữ tại Đại học Quốc gia Hà Nội.
+              Chuyên về quản lý cộng đồng và hỗ trợ người dùng.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="contact-section">
+        <h2 class="section-title">Liên hệ với chúng tôi</h2>
+
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email</h4>
+                <p>support@unimate.vn</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <h4>Điện thoại</h4>
+                <p>+84 123 456 789</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Địa chỉ</h4>
+                <p>
+                  Đại học Bách Khoa Hà Nội<br />1 Đại Cồ Việt, Hai Bà Trưng, Hà
+                  Nội
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <h4>Giờ làm việc</h4>
+                <p>Thứ 2 - Thứ 6: 8:00 - 18:00<br />Thứ 7: 8:00 - 12:00</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Họ và tên *</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Chủ đề *</label>
+              <select id="subject" name="subject" required>
+                <option value="">Chọn chủ đề</option>
+                <option value="support">Hỗ trợ kỹ thuật</option>
+                <option value="feedback">Góp ý</option>
+                <option value="partnership">Hợp tác</option>
+                <option value="other">Khác</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tin nhắn *</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Hãy chia sẻ với chúng tôi..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i>
+              Gửi tin nhắn
+            </button>
+          </form>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Contact form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Show loading
+          const submitBtn = this.querySelector(".btn-submit");
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+          submitBtn.disabled = true;
+
+          // Simulate API call
+          setTimeout(() => {
+            alert(
+              "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể."
+            );
+            this.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }, 2000);
+        });
+
+      // Mobile navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active");
+          });
+        }
+      });
+
+      // Animate stats on scroll
+      function animateStats() {
+        const stats = document.querySelectorAll(".stat-item .number");
+
+        stats.forEach((stat) => {
+          const target = parseInt(stat.textContent.replace(/[^\d]/g, ""));
+          const increment = target / 100;
+          let current = 0;
+
+          const updateStat = () => {
+            if (current < target) {
+              current += increment;
+              stat.textContent =
+                Math.ceil(current) +
+                (stat.textContent.includes("+") ? "+" : "") +
+                (stat.textContent.includes("/") ? "/5" : "");
+              requestAnimationFrame(updateStat);
+            } else {
+              stat.textContent = stat.textContent;
+            }
+          };
+
+          updateStat();
+        });
+      }
+
+      // Trigger animation when stats section is visible
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateStats();
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const statsSection = document.querySelector(".stats-section");
+        if (statsSection) {
+          observer.observe(statsSection);
+        }
+      });
+    </script>
+  </body>
+</html>

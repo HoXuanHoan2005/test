@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniMate - Thuê Bạn Đồng Hành Sinh Viên</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-users"></i>
+        <span>UniMate</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="find.html">Tìm bạn đồng hành</a></li>
+        <li><a href="profile.html">Hồ sơ</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="about.html">Về chúng tôi</a></li>
+        <li><a href="login.html">Đăng nhập</a></li>
+      </ul>
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Kết nối sẻ chia
+          <span class="highlight">Đồng hành mỗi ngày</span>
+        </h1>
+        <p class="hero-subtitle">
+          UniMate - Dịch vụ thuê bạn đồng hành sinh viên chuyên nghiệp. Tìm
+          bạn phù hợp cho học nhóm, thể thao, sự kiện và du lịch
+        </p>
+        <div class="hero-buttons">
+          <a href="register.html" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i>
+            Đăng ký
+          </a>
+          <a href="find.html" class="btn btn-secondary">
+            <i class="fas fa-search"></i>
+            Khám phá bạn đồng hành
+          </a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h3>Học nhóm</h3>
+        </div>
+        <div class="hero-card">
+          <i class="fas fa-utensils"></i>
+          <h3>Ăn uống</h3>
+        </div>
+        <div class="hero-card">
+          <i class="fas fa-dumbbell"></i>
+          <h3>Thể thao</h3>
+        </div>
+        <div class="hero-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Sự kiện</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Dịch vụ của chúng tôi</h2>
+        <p>Đồng hành cùng bạn trong mọi hoạt động sinh viên</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Học nhóm</h3>
+          <p>Tìm bạn học cùng, trao đổi kiến thức, ôn tập thi cử</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3>Ăn uống</h3>
+          <p>Đi ăn cùng, khám phá quán ăn mới, chia sẻ bữa ăn</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-dumbbell"></i>
+          </div>
+          <h3>Thể thao</h3>
+          <p>Tập gym, chạy bộ, chơi thể thao cùng nhau</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h3>Sự kiện</h3>
+          <p>Tham gia sự kiện, hội thảo, workshop cùng nhau</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <h3>Shopping</h3>
+          <p>Mua sắm, dạo phố, khám phá thành phố</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-music"></i>
+          </div>
+          <h3>Giải trí</h3>
+          <p>Xem phim, nghe nhạc, tham gia hoạt động vui chơi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Thẻ thành viên</h2>
+        <p>Chọn gói phù hợp với nhu cầu của bạn</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Thẻ Cơ Bản</h3>
+            <div class="price">
+              <span class="currency">₫</span>
+              <span class="amount">99,000</span>
+              <span class="period">/tháng</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> 5 lần đồng hành/tháng</li>
+            <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+            <li><i class="fas fa-check"></i> Đánh giá và phản hồi</li>
+            <li><i class="fas fa-times"></i> Ưu tiên ghép đôi</li>
+          </ul>
+          <button class="btn btn-outline">Chọn gói</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Phổ biến</div>
+          <div class="pricing-header">
+            <h3>Thẻ Premium</h3>
+            <div class="price">
+              <span class="currency">₫</span>
+              <span class="amount">199,000</span>
+              <span class="period">/tháng</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> 15 lần đồng hành/tháng</li>
+            <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+            <li><i class="fas fa-check"></i> Đánh giá và phản hồi</li>
+            <li><i class="fas fa-check"></i> Ưu tiên ghép đôi</li>
+            <li><i class="fas fa-check"></i> Lịch sử hoạt động</li>
+          </ul>
+          <button class="btn btn-primary">Chọn gói</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Thẻ VIP</h3>
+            <div class="price">
+              <span class="currency">₫</span>
+              <span class="amount">399,000</span>
+              <span class="period">/tháng</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Không giới hạn đồng hành</li>
+            <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+            <li><i class="fas fa-check"></i> Đánh giá và phản hồi</li>
+            <li><i class="fas fa-check"></i> Ưu tiên ghép đôi</li>
+            <li><i class="fas fa-check"></i> Lịch sử hoạt động</li>
+            <li><i class="fas fa-check"></i> Tư vấn cá nhân</li>
+          </ul>
+          <button class="btn btn-outline">Chọn gói</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Companion Registration -->
+  <section id="companion" class="companion">
+    <div class="container">
+      <div class="companion-content">
+        <div class="companion-text">
+          <h2>Trở thành Bạn Đồng Hành</h2>
+          <p>
+            Tham gia cộng đồng đồng hành miễn phí, kết nối với sinh viên khác
+            và tạo thêm thu nhập
+          </p>
+          <ul class="companion-benefits">
+            <li><i class="fas fa-check"></i> Đăng ký hoàn toàn miễn phí</li>
+            <li><i class="fas fa-check"></i> Tự do lựa chọn hoạt động</li>
+            <li><i class="fas fa-check"></i> Xây dựng mạng lưới bạn bè</li>
+            <li><i class="fas fa-check"></i> Thu nhập thêm từ đồng hành</li>
+          </ul>
+          <button class="btn btn-primary" onclick="openCompanionForm()">
+            <i class="fas fa-user-plus"></i>
+            Đăng ký ngay
+          </button>
+        </div>
+        <div class="companion-image">
+          <div class="companion-stats">
+            <div class="stat">
+              <h3>500+</h3>
+              <p>Thành viên đồng hành</p>
+            </div>
+            <div class="stat">
+              <h3>1000+</h3>
+              <p>Hoạt động đã thực hiện</p>
+            </div>
+            <div class="stat">
+              <h3>4.8/5</h3>
+              <p>Đánh giá trung bình</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Về CompanionHub</h2>
+          <p>
+            CompanionHub là nền tảng kết nối sinh viên với dịch vụ đồng hành
+            phi tình cảm. Chúng tôi tin rằng mọi sinh viên đều xứng đáng có
+            người đồng hành trong hành trình học tập và phát triển bản thân.
+          </p>
+          <div class="about-features">
+            <div class="feature">
+              <i class="fas fa-shield-alt"></i>
+              <div>
+                <h4>An toàn & Tin cậy</h4>
+                <p>Xác minh danh tính và đánh giá uy tín</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-heart"></i>
+              <div>
+                <h4>Phi Tình Cảm</h4>
+                <p>Chỉ tập trung vào đồng hành và hỗ trợ</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-users"></i>
+              <div>
+                <h4>Cộng Đồng</h4>
+                <p>Xây dựng mạng lưới bạn bè bền vững</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div class="about-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Học tập cùng nhau</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Liên hệ với chúng tôi</h2>
+        <p>Có câu hỏi? Chúng tôi luôn sẵn sàng hỗ trợ</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p>support@companionhub.vn</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Điện thoại</h4>
+              <p>+84 123 456 789</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-facebook"></i>
+            <div>
+              <h4>Facebook</h4>
+              <p>CompanionHub Vietnam</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Họ và tên" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Số điện thoại" required />
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Tin nhắn của bạn" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-users"></i>
+            <span>UniMate</span>
+          </div>
+          <p>
+            Nền tảng kết nối sinh viên với dịch vụ thuê bạn đồng hành chuyên
+            nghiệp
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Dịch vụ</h4>
+          <ul>
+            <li><a href="#services">Học nhóm</a></li>
+            <li><a href="#services">Ăn uống</a></li>
+            <li><a href="#services">Thể thao</a></li>
+            <li><a href="#services">Sự kiện</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li><a href="#contact">Liên hệ</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Chính sách</a></li>
+            <li><a href="#">Điều khoản</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Theo dõi chúng tôi</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 UniMate. Tất cả quyền được bảo lưu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Companion Registration Modal -->
+  <div id="companionModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCompanionForm()">&times;</span>
+      <h2>Đăng ký trở thành Bạn Đồng Hành</h2>
+      <form class="companion-form">
+        <div class="form-group">
+          <label>Họ và tên *</label>
+          <input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" required />
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại *</label>
+          <input type="tel" required />
+        </div>
+        <div class="form-group">
+          <label>Trường đại học *</label>
+          <input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Chuyên ngành *</label>
+          <input type="text" required />
+        </div>
+        <div class="form-group">
+          <label>Hoạt động quan tâm *</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" value="học nhóm" /> Học nhóm</label>
+            <label><input type="checkbox" value="ăn uống" /> Ăn uống</label>
+            <label><input type="checkbox" value="thể thao" /> Thể thao</label>
+            <label><input type="checkbox" value="sự kiện" /> Sự kiện</label>
+            <label><input type="checkbox" value="shopping" /> Shopping</label>
+            <label><input type="checkbox" value="giải trí" /> Giải trí</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mô tả bản thân</label>
+          <textarea rows="4" placeholder="Hãy giới thiệu về bản thân và sở thích..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Đăng ký</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

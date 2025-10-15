@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đánh giá - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+      }
+
+      .feedback-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .feedback-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .feedback-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .feedback-header p {
+        color: #6b7280;
+        font-size: 1.125rem;
+      }
+
+      .feedback-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .activity-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border-radius: 15px;
+      }
+
+      .activity-icon {
+        width: 60px;
+        height: 60px;
+        background: #6366f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1.5rem;
+      }
+
+      .activity-details h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .activity-details p {
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+
+      .buddy-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f0f9ff;
+        border-radius: 15px;
+      }
+
+      .buddy-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1.5rem;
+        border: 3px solid #6366f1;
+      }
+
+      .buddy-details h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .buddy-details p {
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+
+      .rating-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .rating-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 10px;
+      }
+
+      .rating-label {
+        font-weight: 500;
+        color: #1f2937;
+      }
+
+      .star-rating {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .star {
+        font-size: 1.5rem;
+        color: #e5e7eb;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .star.active {
+        color: #fbbf24;
+      }
+
+      .star:hover {
+        color: #fbbf24;
+      }
+
+      .overall-rating {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .overall-rating .stars {
+        font-size: 3rem;
+        color: #fbbf24;
+        margin-bottom: 1rem;
+      }
+
+      .overall-rating h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .overall-rating p {
+        color: #6b7280;
+      }
+
+      .feedback-form {
+        margin-bottom: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        resize: vertical;
+        min-height: 120px;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .quick-feedback {
+        margin-bottom: 2rem;
+      }
+
+      .quick-feedback h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .feedback-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .feedback-tag {
+        background: #f3f4f6;
+        color: #6b7280;
+        padding: 0.75rem 1.25rem;
+        border-radius: 20px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .feedback-tag:hover {
+        background: #e5e7eb;
+      }
+
+      .feedback-tag.selected {
+        background: #f0f9ff;
+        color: #0369a1;
+        border-color: #0369a1;
+      }
+
+      .recommendation-section {
+        margin-bottom: 2rem;
+      }
+
+      .recommendation-options {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .recommendation-option {
+        flex: 1;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .recommendation-option:hover {
+        border-color: #6366f1;
+        background: #f0f9ff;
+      }
+
+      .recommendation-option.selected {
+        border-color: #6366f1;
+        background: #f0f9ff;
+      }
+
+      .recommendation-option i {
+        font-size: 2rem;
+        color: #6366f1;
+        margin-bottom: 0.5rem;
+      }
+
+      .recommendation-option h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .recommendation-option p {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .submit-section {
+        text-align: center;
+      }
+
+      .btn-submit {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 1rem 3rem;
+        border-radius: 15px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-submit:hover {
+        background: #4f46e5;
+      }
+
+      .btn-submit:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .success-message {
+        text-align: center;
+        padding: 3rem;
+        background: #f0fdf4;
+        border-radius: 20px;
+        border: 2px solid #10b981;
+        display: none;
+      }
+
+      .success-message i {
+        font-size: 4rem;
+        color: #10b981;
+        margin-bottom: 1rem;
+      }
+
+      .success-message h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .success-message p {
+        color: #6b7280;
+        margin-bottom: 2rem;
+      }
+
+      .btn-continue {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .btn-continue:hover {
+        background: #059669;
+      }
+
+      @media (max-width: 768px) {
+        .feedback-container {
+          padding: 1rem;
+        }
+
+        .feedback-card {
+          padding: 2rem;
+        }
+
+        .activity-info,
+        .buddy-info {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .activity-icon,
+        .buddy-avatar {
+          margin: 0 0 1rem 0;
+        }
+
+        .recommendation-options {
+          flex-direction: column;
+        }
+
+        .feedback-tags {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>UniMate</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="login.html">Đăng nhập</a></li>
+          <li><a href="find.html">Tìm bạn đồng hành</a></li>
+          <li><a href="profile.html">Hồ sơ</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+        </ul>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="feedback-container">
+      <div class="feedback-header">
+        <h1>Đánh giá sau khi đồng hành</h1>
+        <p>
+          Cảm ơn bạn đã sử dụng dịch vụ UniMate. Hãy chia sẻ trải nghiệm của
+          bạn!
+        </p>
+      </div>
+
+      <!-- Activity Info -->
+      <div class="feedback-card">
+        <div class="activity-info">
+          <div class="activity-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <div class="activity-details">
+            <h3>Học nhóm môn Kinh tế vi mô</h3>
+            <p>Thứ 3, 15/01/2024 • 14:00 - 16:00 • Thư viện trường</p>
+          </div>
+        </div>
+
+        <!-- Buddy Info -->
+        <div class="buddy-info">
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+            alt="Nguyễn Thị B"
+            class="buddy-avatar"
+          />
+          <div class="buddy-details">
+            <h3>Nguyễn Thị B</h3>
+            <p>Đại học Kinh tế Quốc dân • Sinh viên năm 2</p>
+          </div>
+        </div>
+
+        <!-- Overall Rating -->
+        <div class="overall-rating">
+          <div class="stars" id="overallStars">
+            <i class="star" data-rating="1">★</i>
+            <i class="star" data-rating="2">★</i>
+            <i class="star" data-rating="3">★</i>
+            <i class="star" data-rating="4">★</i>
+            <i class="star" data-rating="5">★</i>
+          </div>
+          <h3 id="overallRatingText">Chọn số sao đánh giá</h3>
+          <p>Đánh giá tổng thể về trải nghiệm đồng hành</p>
+        </div>
+
+        <!-- Detailed Ratings -->
+        <div class="rating-section">
+          <h3 class="section-title">Đánh giá chi tiết</h3>
+
+          <div class="rating-item">
+            <span class="rating-label">Thân thiện</span>
+            <div class="star-rating" data-category="friendliness">
+              <i class="star" data-rating="1">★</i>
+              <i class="star" data-rating="2">★</i>
+              <i class="star" data-rating="3">★</i>
+              <i class="star" data-rating="4">★</i>
+              <i class="star" data-rating="5">★</i>
+            </div>
+          </div>
+
+          <div class="rating-item">
+            <span class="rating-label">Đúng giờ</span>
+            <div class="star-rating" data-category="punctuality">
+              <i class="star" data-rating="1">★</i>
+              <i class="star" data-rating="2">★</i>
+              <i class="star" data-rating="3">★</i>
+              <i class="star" data-rating="4">★</i>
+              <i class="star" data-rating="5">★</i>
+            </div>
+          </div>
+
+          <div class="rating-item">
+            <span class="rating-label">Hòa đồng</span>
+            <div class="star-rating" data-category="sociability">
+              <i class="star" data-rating="1">★</i>
+              <i class="star" data-rating="2">★</i>
+              <i class="star" data-rating="3">★</i>
+              <i class="star" data-rating="4">★</i>
+              <i class="star" data-rating="5">★</i>
+            </div>
+          </div>
+
+          <div class="rating-item">
+            <span class="rating-label">Chuyên nghiệp</span>
+            <div class="star-rating" data-category="professionalism">
+              <i class="star" data-rating="1">★</i>
+              <i class="star" data-rating="2">★</i>
+              <i class="star" data-rating="3">★</i>
+              <i class="star" data-rating="4">★</i>
+              <i class="star" data-rating="5">★</i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Feedback -->
+        <div class="quick-feedback">
+          <h3>Nhận xét nhanh</h3>
+          <div class="feedback-tags">
+            <span class="feedback-tag" data-tag="thân thiện">Thân thiện</span>
+            <span class="feedback-tag" data-tag="đúng giờ">Đúng giờ</span>
+            <span class="feedback-tag" data-tag="hòa đồng">Hòa đồng</span>
+            <span class="feedback-tag" data-tag="chuyên nghiệp"
+              >Chuyên nghiệp</span
+            >
+            <span class="feedback-tag" data-tag="nhiệt tình">Nhiệt tình</span>
+            <span class="feedback-tag" data-tag="kiến thức tốt"
+              >Kiến thức tốt</span
+            >
+            <span class="feedback-tag" data-tag="giao tiếp tốt"
+              >Giao tiếp tốt</span
+            >
+            <span class="feedback-tag" data-tag="đáng tin cậy"
+              >Đáng tin cậy</span
+            >
+          </div>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="recommendation-section">
+          <h3 class="section-title">
+            Bạn có muốn đồng hành lại với người này không?
+          </h3>
+          <div class="recommendation-options">
+            <div class="recommendation-option" data-recommendation="yes">
+              <i class="fas fa-thumbs-up"></i>
+              <h4>Có</h4>
+              <p>Chắc chắn sẽ đồng hành lại</p>
+            </div>
+            <div class="recommendation-option" data-recommendation="maybe">
+              <i class="fas fa-question"></i>
+              <h4>Có thể</h4>
+              <p>Tùy thuộc vào hoạt động</p>
+            </div>
+            <div class="recommendation-option" data-recommendation="no">
+              <i class="fas fa-thumbs-down"></i>
+              <h4>Không</h4>
+              <p>Không muốn đồng hành lại</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Written Feedback -->
+        <div class="feedback-form">
+          <h3 class="section-title">Nhận xét chi tiết</h3>
+          <div class="form-group">
+            <label for="feedbackText"
+              >Chia sẻ thêm về trải nghiệm của bạn (tùy chọn)</label
+            >
+            <textarea
+              id="feedbackText"
+              placeholder="Ví dụ: Buổi học nhóm rất hiệu quả, bạn B rất nhiệt tình và có kiến thức tốt. Mình đã học được nhiều điều bổ ích..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+          <button class="btn-submit" id="submitBtn" onclick="submitFeedback()">
+            <i class="fas fa-paper-plane"></i>
+            Gửi đánh giá
+          </button>
+        </div>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <h2>Cảm ơn bạn!</h2>
+        <p>
+          Đánh giá của bạn đã được gửi thành công. Điều này giúp chúng tôi cải
+          thiện dịch vụ và giúp các bạn sinh viên khác tìm được bạn đồng hành
+          phù hợp.
+        </p>
+        <button class="btn-continue" onclick="continueToHome()">
+          Tiếp tục khám phá
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let overallRating = 0;
+      let detailedRatings = {
+        friendliness: 0,
+        punctuality: 0,
+        sociability: 0,
+        professionalism: 0,
+      };
+      let selectedTags = [];
+      let recommendation = "";
+
+      // Overall rating
+      document.querySelectorAll("#overallStars .star").forEach((star) => {
+        star.addEventListener("click", function () {
+          const rating = parseInt(this.dataset.rating);
+          setOverallRating(rating);
+        });
+
+        star.addEventListener("mouseenter", function () {
+          const rating = parseInt(this.dataset.rating);
+          highlightStars("#overallStars", rating);
+        });
+      });
+
+      document
+        .getElementById("overallStars")
+        .addEventListener("mouseleave", function () {
+          highlightStars("#overallStars", overallRating);
+        });
+
+      function setOverallRating(rating) {
+        overallRating = rating;
+        highlightStars("#overallStars", rating);
+
+        const ratingTexts = {
+          1: "Rất không hài lòng",
+          2: "Không hài lòng",
+          3: "Bình thường",
+          4: "Hài lòng",
+          5: "Rất hài lòng",
+        };
+
+        document.getElementById("overallRatingText").textContent =
+          ratingTexts[rating];
+      }
+
+      // Detailed ratings
+      document.querySelectorAll(".star-rating").forEach((ratingGroup) => {
+        const category = ratingGroup.dataset.category;
+
+        ratingGroup.querySelectorAll(".star").forEach((star) => {
+          star.addEventListener("click", function () {
+            const rating = parseInt(this.dataset.rating);
+            setDetailedRating(category, rating);
+          });
+
+          star.addEventListener("mouseenter", function () {
+            const rating = parseInt(this.dataset.rating);
+            highlightStars(`[data-category="${category}"]`, rating);
+          });
+        });
+
+        ratingGroup.addEventListener("mouseleave", function () {
+          highlightStars(
+            `[data-category="${category}"]`,
+            detailedRatings[category]
+          );
+        });
+      });
+
+      function setDetailedRating(category, rating) {
+        detailedRatings[category] = rating;
+        highlightStars(`[data-category="${category}"]`, rating);
+      }
+
+      function highlightStars(selector, rating) {
+        const stars = document.querySelectorAll(`${selector} .star`);
+        stars.forEach((star, index) => {
+          if (index < rating) {
+            star.classList.add("active");
+          } else {
+            star.classList.remove("active");
+          }
+        });
+      }
+
+      // Feedback tags
+      document.querySelectorAll(".feedback-tag").forEach((tag) => {
+        tag.addEventListener("click", function () {
+          const tagValue = this.dataset.tag;
+
+          if (this.classList.contains("selected")) {
+            this.classList.remove("selected");
+            selectedTags = selectedTags.filter((t) => t !== tagValue);
+          } else {
+            this.classList.add("selected");
+            selectedTags.push(tagValue);
+          }
+        });
+      });
+
+      // Recommendation
+      document.querySelectorAll(".recommendation-option").forEach((option) => {
+        option.addEventListener("click", function () {
+          document.querySelectorAll(".recommendation-option").forEach((opt) => {
+            opt.classList.remove("selected");
+          });
+          this.classList.add("selected");
+          recommendation = this.dataset.recommendation;
+        });
+      });
+
+      function submitFeedback() {
+        // Validate required fields
+        if (overallRating === 0) {
+          alert("Vui lòng chọn đánh giá tổng thể!");
+          return;
+        }
+
+        // Show loading
+        const submitBtn = document.getElementById("submitBtn");
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+        submitBtn.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          // Hide form and show success message
+          document.querySelector(".feedback-card").style.display = "none";
+          document.getElementById("successMessage").style.display = "block";
+
+          // Scroll to success message
+          document
+            .getElementById("successMessage")
+            .scrollIntoView({ behavior: "smooth" });
+        }, 2000);
+      }
+
+      function continueToHome() {
+        window.location.href = "index.html";
+      }
+
+      // Mobile navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

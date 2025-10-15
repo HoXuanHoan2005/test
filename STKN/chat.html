@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .chat-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        height: 100vh;
+      }
+
+      .chat-sidebar {
+        background: white;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        background: #6366f1;
+        color: white;
+      }
+
+      .chat-header h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .chat-header p {
+        font-size: 0.875rem;
+        opacity: 0.9;
+      }
+
+      .chat-search {
+        padding: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .chat-list {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .chat-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #f3f4f6;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .chat-item:hover {
+        background: #f8fafc;
+      }
+
+      .chat-item.active {
+        background: #f0f9ff;
+        border-right: 3px solid #6366f1;
+      }
+
+      .chat-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+      }
+
+      .chat-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .chat-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .chat-preview {
+        font-size: 0.75rem;
+        color: #6b7280;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chat-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.25rem;
+      }
+
+      .chat-time {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+
+      .chat-badge {
+        background: #ef4444;
+        color: white;
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .chat-main {
+        display: flex;
+        flex-direction: column;
+        background: white;
+      }
+
+      .chat-main-header {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        background: white;
+      }
+
+      .chat-main-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+      }
+
+      .chat-main-info h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .chat-main-info p {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .chat-actions {
+        margin-left: auto;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .chat-action-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: #f3f4f6;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b7280;
+        transition: all 0.3s ease;
+      }
+
+      .chat-action-btn:hover {
+        background: #6366f1;
+        color: white;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .message {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.5rem;
+        max-width: 70%;
+      }
+
+      .message.sent {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      .message-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .message-content {
+        background: #f3f4f6;
+        padding: 0.75rem 1rem;
+        border-radius: 20px;
+        position: relative;
+      }
+
+      .message.sent .message-content {
+        background: #6366f1;
+        color: white;
+      }
+
+      .message-text {
+        font-size: 0.875rem;
+        line-height: 1.4;
+        margin-bottom: 0.25rem;
+      }
+
+      .message-time {
+        font-size: 0.625rem;
+        opacity: 0.7;
+      }
+
+      .message-status {
+        font-size: 0.625rem;
+        margin-top: 0.25rem;
+      }
+
+      .message.sent .message-status {
+        text-align: right;
+      }
+
+      .chat-input-container {
+        padding: 1rem;
+        border-top: 1px solid #e5e7eb;
+        background: white;
+      }
+
+      .chat-input-form {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-end;
+      }
+
+      .chat-input {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        resize: none;
+        min-height: 40px;
+        max-height: 120px;
+        transition: border-color 0.3s ease;
+      }
+
+      .chat-input:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .chat-send-btn {
+        width: 40px;
+        height: 40px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+      }
+
+      .chat-send-btn:hover {
+        background: #4f46e5;
+      }
+
+      .chat-send-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .typing-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+
+      .typing-dots {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .typing-dot {
+        width: 6px;
+        height: 6px;
+        background: #6b7280;
+        border-radius: 50%;
+        animation: typing 1.4s infinite;
+      }
+
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes typing {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .schedule-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+      }
+
+      .schedule-modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+      }
+
+      .schedule-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        padding: 0.75rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.875rem;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 1rem;
+      }
+
+      .btn-primary {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .btn-secondary {
+        background: #6b7280;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .chat-container {
+          grid-template-columns: 1fr;
+        }
+
+        .chat-sidebar {
+          display: none;
+        }
+
+        .chat-sidebar.mobile-open {
+          display: flex;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 1000;
+        }
+
+        .message {
+          max-width: 85%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <!-- Chat Sidebar -->
+      <div class="chat-sidebar" id="chatSidebar">
+        <div class="chat-header">
+          <h2>Tin nhắn</h2>
+          <p>Kết nối với bạn đồng hành</p>
+        </div>
+
+        <div class="chat-search">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Tìm kiếm cuộc trò chuyện..."
+            id="chatSearch"
+          />
+        </div>
+
+        <div class="chat-list" id="chatList">
+          <div class="chat-item active" onclick="selectChat(1)">
+            <img
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face"
+              alt="Nguyễn Thị B"
+              class="chat-avatar"
+            />
+            <div class="chat-info">
+              <div class="chat-name">Nguyễn Thị B</div>
+              <div class="chat-preview">
+                Cảm ơn bạn đã đồng hành cùng mình hôm nay!
+              </div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">10:30</div>
+              <div class="chat-badge">2</div>
+            </div>
+          </div>
+
+          <div class="chat-item" onclick="selectChat(2)">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face"
+              alt="Lê Văn C"
+              class="chat-avatar"
+            />
+            <div class="chat-info">
+              <div class="chat-name">Lê Văn C</div>
+              <div class="chat-preview">Bạn có muốn đi chơi bóng đá không?</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">09:15</div>
+            </div>
+          </div>
+
+          <div class="chat-item" onclick="selectChat(3)">
+            <img
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face"
+              alt="Phạm Thị D"
+              class="chat-avatar"
+            />
+            <div class="chat-info">
+              <div class="chat-name">Phạm Thị D</div>
+              <div class="chat-preview">Workshop hôm nay rất thú vị!</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">Hôm qua</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Main -->
+      <div class="chat-main">
+        <div class="chat-main-header">
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face"
+            alt="Nguyễn Thị B"
+            class="chat-main-avatar"
+            id="currentChatAvatar"
+          />
+          <div class="chat-main-info">
+            <h3 id="currentChatName">Nguyễn Thị B</h3>
+            <p id="currentChatStatus">Đang hoạt động</p>
+          </div>
+          <div class="chat-actions">
+            <button class="chat-action-btn" onclick="toggleSidebar()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <button class="chat-action-btn" onclick="openScheduleModal()">
+              <i class="fas fa-calendar-plus"></i>
+            </button>
+            <button class="chat-action-btn" onclick="openProfile()">
+              <i class="fas fa-user"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message">
+            <img
+              src="https://via.placeholder.com/35x35/10b981/ffffff?text=NT"
+              alt="Nguyễn Thị B"
+              class="message-avatar"
+            />
+            <div class="message-content">
+              <div class="message-text">
+                Chào bạn! Cảm ơn bạn đã đồng hành cùng mình hôm nay. Buổi học
+                nhóm rất hiệu quả!
+              </div>
+              <div class="message-time">10:25</div>
+            </div>
+          </div>
+
+          <div class="message sent">
+            <img
+              src="https://via.placeholder.com/35x35/6366f1/ffffff?text=ME"
+              alt="Bạn"
+              class="message-avatar"
+            />
+            <div class="message-content">
+              <div class="message-text">
+                Không có gì! Mình cũng học được nhiều điều từ bạn. Lần sau có cơ
+                hội lại học cùng nhé!
+              </div>
+              <div class="message-time">10:28</div>
+              <div class="message-status">
+                <i class="fas fa-check-double"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="message">
+            <img
+              src="https://via.placeholder.com/35x35/10b981/ffffff?text=NT"
+              alt="Nguyễn Thị B"
+              class="message-avatar"
+            />
+            <div class="message-content">
+              <div class="message-text">
+                Chắc chắn rồi! Bạn có muốn cùng mình tham gia workshop về khởi
+                nghiệp tuần sau không?
+              </div>
+              <div class="message-time">10:30</div>
+            </div>
+          </div>
+
+          <div
+            class="typing-indicator"
+            id="typingIndicator"
+            style="display: none"
+          >
+            <img
+              src="https://via.placeholder.com/35x35/10b981/ffffff?text=NT"
+              alt="Nguyễn Thị B"
+              class="message-avatar"
+            />
+            <span>Nguyễn Thị B đang nhập...</span>
+            <div class="typing-dots">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <form class="chat-input-form" id="chatForm">
+            <textarea
+              class="chat-input"
+              id="messageInput"
+              placeholder="Nhập tin nhắn..."
+              rows="1"
+            ></textarea>
+            <button type="submit" class="chat-send-btn" id="sendBtn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div class="schedule-modal" id="scheduleModal">
+      <div class="schedule-modal-content">
+        <h2>Tạo lịch hẹn</h2>
+        <form class="schedule-form" id="scheduleForm">
+          <div class="form-group">
+            <label>Tiêu đề</label>
+            <input
+              type="text"
+              placeholder="Ví dụ: Học nhóm môn Toán"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Ngày</label>
+            <input type="date" required />
+          </div>
+
+          <div class="form-group">
+            <label>Thời gian</label>
+            <input type="time" required />
+          </div>
+
+          <div class="form-group">
+            <label>Địa điểm</label>
+            <input type="text" placeholder="Ví dụ: Thư viện trường" required />
+          </div>
+
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea
+              rows="3"
+              placeholder="Mô tả chi tiết về hoạt động..."
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="closeScheduleModal()"
+            >
+              Hủy
+            </button>
+            <button type="submit" class="btn-primary">Tạo lịch hẹn</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Sample chat data
+      const chatData = {
+        1: {
+          name: "Nguyễn Thị B",
+          avatar:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face",
+          status: "Đang hoạt động",
+          messages: [
+            {
+              text: "Chào bạn! Cảm ơn bạn đã đồng hành cùng mình hôm nay. Buổi học nhóm rất hiệu quả!",
+              time: "10:25",
+              sent: false,
+            },
+            {
+              text: "Không có gì! Mình cũng học được nhiều điều từ bạn. Lần sau có cơ hội lại học cùng nhé!",
+              time: "10:28",
+              sent: true,
+            },
+            {
+              text: "Chắc chắn rồi! Bạn có muốn cùng mình tham gia workshop về khởi nghiệp tuần sau không?",
+              time: "10:30",
+              sent: false,
+            },
+          ],
+        },
+        2: {
+          name: "Lê Văn C",
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face",
+          status: "Hoạt động 5 phút trước",
+          messages: [
+            {
+              text: "Bạn có muốn đi chơi bóng đá không?",
+              time: "09:15",
+              sent: false,
+            },
+          ],
+        },
+        3: {
+          name: "Phạm Thị D",
+          avatar:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face",
+          status: "Hoạt động 1 giờ trước",
+          messages: [
+            {
+              text: "Workshop hôm nay rất thú vị!",
+              time: "Hôm qua",
+              sent: false,
+            },
+          ],
+        },
+      };
+
+      let currentChatId = 1;
+
+      function selectChat(chatId) {
+        // Update active chat item
+        document.querySelectorAll(".chat-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+        event.currentTarget.classList.add("active");
+
+        // Update current chat
+        currentChatId = chatId;
+        const chat = chatData[chatId];
+
+        document.getElementById("currentChatName").textContent = chat.name;
+        document.getElementById("currentChatStatus").textContent = chat.status;
+        document.getElementById("currentChatAvatar").src = chat.avatar;
+
+        // Load messages
+        loadMessages(chat.messages);
+      }
+
+      function loadMessages(messages) {
+        const messagesContainer = document.getElementById("chatMessages");
+        messagesContainer.innerHTML = "";
+
+        messages.forEach((message) => {
+          const messageDiv = document.createElement("div");
+          messageDiv.className = `message ${message.sent ? "sent" : ""}`;
+
+          messageDiv.innerHTML = `
+                    <img src="${
+                      message.sent
+                        ? "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=35&h=35&fit=crop&crop=face"
+                        : chatData[currentChatId].avatar
+                    }" alt="${
+            message.sent ? "Bạn" : chatData[currentChatId].name
+          }" class="message-avatar">
+                    <div class="message-content">
+                        <div class="message-text">${message.text}</div>
+                        <div class="message-time">${message.time}</div>
+                        ${
+                          message.sent
+                            ? '<div class="message-status"><i class="fas fa-check-double"></i></div>'
+                            : ""
+                        }
+                    </div>
+                `;
+
+          messagesContainer.appendChild(messageDiv);
+        });
+
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function sendMessage() {
+        const messageInput = document.getElementById("messageInput");
+        const messageText = messageInput.value.trim();
+
+        if (messageText) {
+          const messagesContainer = document.getElementById("chatMessages");
+          const messageDiv = document.createElement("div");
+          messageDiv.className = "message sent";
+
+          const now = new Date();
+          const timeString = now.toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+
+          messageDiv.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=35&h=35&fit=crop&crop=face" alt="Bạn" class="message-avatar">
+                    <div class="message-content">
+                        <div class="message-text">${messageText}</div>
+                        <div class="message-time">${timeString}</div>
+                        <div class="message-status">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                    </div>
+                `;
+
+          messagesContainer.appendChild(messageDiv);
+          messageInput.value = "";
+
+          // Scroll to bottom
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+          // Simulate typing indicator
+          setTimeout(() => {
+            showTypingIndicator();
+          }, 1000);
+
+          // Simulate response
+          setTimeout(() => {
+            hideTypingIndicator();
+            addReceivedMessage();
+          }, 3000);
+        }
+      }
+
+      function showTypingIndicator() {
+        document.getElementById("typingIndicator").style.display = "flex";
+        const messagesContainer = document.getElementById("chatMessages");
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function hideTypingIndicator() {
+        document.getElementById("typingIndicator").style.display = "none";
+      }
+
+      function addReceivedMessage() {
+        const responses = [
+          "Cảm ơn bạn!",
+          "Được rồi, mình sẽ xem xét.",
+          "Tuyệt vời!",
+          "Mình đồng ý với bạn.",
+          "Cảm ơn bạn đã chia sẻ!",
+        ];
+
+        const randomResponse =
+          responses[Math.floor(Math.random() * responses.length)];
+        const messagesContainer = document.getElementById("chatMessages");
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message";
+
+        const now = new Date();
+        const timeString = now.toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        messageDiv.innerHTML = `
+                <img src="${chatData[currentChatId].avatar}" alt="${chatData[currentChatId].name}" class="message-avatar">
+                <div class="message-content">
+                    <div class="message-text">${randomResponse}</div>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function openScheduleModal() {
+        document.getElementById("scheduleModal").style.display = "block";
+      }
+
+      function closeScheduleModal() {
+        document.getElementById("scheduleModal").style.display = "none";
+      }
+
+      function openProfile() {
+        window.location.href = "buddy.html?id=" + currentChatId;
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.getElementById("chatSidebar");
+        sidebar.classList.toggle("mobile-open");
+      }
+
+      // Event listeners
+      document
+        .getElementById("chatForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          sendMessage();
+        });
+
+      document
+        .getElementById("messageInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+
+      // Auto-resize textarea
+      document
+        .getElementById("messageInput")
+        .addEventListener("input", function () {
+          this.style.height = "auto";
+          this.style.height = Math.min(this.scrollHeight, 120) + "px";
+        });
+
+      // Close modal when clicking outside
+      window.addEventListener("click", function (e) {
+        const modal = document.getElementById("scheduleModal");
+        if (e.target === modal) {
+          closeScheduleModal();
+        }
+      });
+
+      // Schedule form submission
+      document
+        .getElementById("scheduleForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Lịch hẹn đã được tạo thành công!");
+          closeScheduleModal();
+        });
+
+      // Search functionality
+      document
+        .getElementById("chatSearch")
+        .addEventListener("input", function (e) {
+          const searchTerm = e.target.value.toLowerCase();
+          const chatItems = document.querySelectorAll(".chat-item");
+
+          chatItems.forEach((item) => {
+            const chatName = item
+              .querySelector(".chat-name")
+              .textContent.toLowerCase();
+            if (chatName.includes(searchTerm)) {
+              item.style.display = "flex";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        });
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        loadMessages(chatData[1].messages);
+      });
+    </script>
+  </body>
+</html>

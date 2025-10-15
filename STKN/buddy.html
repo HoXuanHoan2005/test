@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết bạn đồng hành - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+      }
+
+      .buddy-detail-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        transition: color 0.3s ease;
+      }
+
+      .back-button:hover {
+        color: #4f46e5;
+      }
+
+      .buddy-detail-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .buddy-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .buddy-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 2rem;
+        border: 4px solid #6366f1;
+      }
+
+      .buddy-info h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .buddy-info .university {
+        color: #6b7280;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .buddy-rating {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .stars {
+        color: #fbbf24;
+        font-size: 1.25rem;
+      }
+
+      .rating-text {
+        font-size: 1rem;
+        color: #6b7280;
+      }
+
+      .buddy-badges {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        background: #f0f9ff;
+        color: #0369a1;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .buddy-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: #f8fafc;
+        border-radius: 15px;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-item .number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #6366f1;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-item .label {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .buddy-content {
+        margin-bottom: 2rem;
+      }
+
+      .buddy-bio {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: #6b7280;
+        margin-bottom: 2rem;
+      }
+
+      .interests-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .interests-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .interest-tag {
+        background: #f0f9ff;
+        color: #0369a1;
+        padding: 0.75rem 1.25rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .availability-section {
+        margin-bottom: 2rem;
+      }
+
+      .availability-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .availability-item {
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .availability-item .day {
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .availability-item .time {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .reviews-section {
+        margin-bottom: 2rem;
+      }
+
+      .review-item {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+      }
+
+      .review-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .reviewer-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+      }
+
+      .reviewer-info h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .review-rating {
+        color: #fbbf24;
+      }
+
+      .review-text {
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      .review-date {
+        font-size: 0.875rem;
+        color: #9ca3af;
+        margin-top: 0.5rem;
+      }
+
+      .activities-section {
+        margin-bottom: 2rem;
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+      }
+
+      .activity-icon {
+        width: 60px;
+        height: 60px;
+        background: #6366f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1.5rem;
+      }
+
+      .activity-info h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .activity-info p {
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+
+      .activity-date {
+        margin-left: auto;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .btn-primary {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 15px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        background: #4f46e5;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #6366f1;
+        border: 2px solid #6366f1;
+        padding: 1rem 2rem;
+        border-radius: 15px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-secondary:hover {
+        background: #6366f1;
+        color: white;
+      }
+
+      .btn-danger {
+        background: #ef4444;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 15px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-danger:hover {
+        background: #dc2626;
+      }
+
+      @media (max-width: 768px) {
+        .buddy-detail-container {
+          padding: 1rem;
+        }
+
+        .buddy-detail-card {
+          padding: 2rem;
+        }
+
+        .buddy-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .buddy-avatar {
+          margin: 0 0 1rem 0;
+        }
+
+        .buddy-stats {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+        }
+
+        .availability-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>UniMate</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="login.html">Đăng nhập</a></li>
+          <li><a href="find.html">Tìm bạn đồng hành</a></li>
+          <li><a href="profile.html">Hồ sơ</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+        </ul>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="buddy-detail-container">
+      <a href="find.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Quay lại danh sách
+      </a>
+
+      <div class="buddy-detail-card">
+        <!-- Buddy Header -->
+        <div class="buddy-header">
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face"
+            alt="Nguyễn Thị B"
+            class="buddy-avatar"
+            id="buddyAvatar"
+          />
+          <div class="buddy-info">
+            <h1 id="buddyName">Nguyễn Thị B</h1>
+            <p class="university" id="buddyUniversity">
+              Đại học Kinh tế Quốc dân
+            </p>
+            <div class="buddy-rating">
+              <div class="stars" id="buddyStars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-text" id="buddyRating"
+                >4.9 (23 đánh giá)</span
+              >
+            </div>
+            <div class="buddy-badges">
+              <span class="badge">
+                <i class="fas fa-star"></i>
+                Thành viên tin cậy
+              </span>
+              <span class="badge">
+                <i class="fas fa-trophy"></i>
+                Đồng hành tích cực
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buddy Stats -->
+        <div class="buddy-stats">
+          <div class="stat-item">
+            <div class="number" id="totalActivities">15</div>
+            <div class="label">Hoạt động</div>
+          </div>
+          <div class="stat-item">
+            <div class="number" id="totalBuddies">8</div>
+            <div class="label">Bạn đồng hành</div>
+          </div>
+          <div class="stat-item">
+            <div class="number" id="responseRate">95%</div>
+            <div class="label">Tỷ lệ phản hồi</div>
+          </div>
+          <div class="stat-item">
+            <div class="number" id="joinDate">6</div>
+            <div class="label">Tháng tham gia</div>
+          </div>
+        </div>
+
+        <!-- Buddy Bio -->
+        <div class="buddy-content">
+          <h2 class="section-title">Giới thiệu</h2>
+          <p class="buddy-bio" id="buddyBio">
+            Xin chào! Tôi là sinh viên năm 2 ngành Kinh tế tại Đại học Kinh tế
+            Quốc dân. Tôi thích học nhóm và chia sẻ kiến thức với mọi người. Tôi
+            luôn sẵn sàng giúp đỡ các bạn trong việc học tập và cùng nhau phát
+            triển. Ngoài ra, tôi cũng thích khám phá ẩm thực và tham gia các sự
+            kiện thú vị. Rất mong được đồng hành cùng các bạn!
+          </p>
+        </div>
+
+        <!-- Interests -->
+        <div class="interests-section">
+          <h2 class="section-title">Sở thích</h2>
+          <div class="interests-grid" id="buddyInterests">
+            <span class="interest-tag">
+              <i class="fas fa-book"></i>
+              Học nhóm
+            </span>
+            <span class="interest-tag">
+              <i class="fas fa-utensils"></i>
+              Ăn uống
+            </span>
+            <span class="interest-tag">
+              <i class="fas fa-calendar-alt"></i>
+              Sự kiện
+            </span>
+            <span class="interest-tag">
+              <i class="fas fa-music"></i>
+              Giải trí
+            </span>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="availability-section">
+          <h2 class="section-title">Thời gian rảnh</h2>
+          <div class="availability-grid">
+            <div class="availability-item">
+              <div class="day">Thứ 2 - Thứ 6</div>
+              <div class="time">Buổi chiều (14:00 - 18:00)</div>
+            </div>
+            <div class="availability-item">
+              <div class="day">Thứ 7</div>
+              <div class="time">Cả ngày</div>
+            </div>
+            <div class="availability-item">
+              <div class="day">Chủ nhật</div>
+              <div class="time">Buổi sáng (8:00 - 12:00)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="activities-section">
+          <h2 class="section-title">Hoạt động gần nhất</h2>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Học nhóm môn Kinh tế vi mô</h4>
+              <p>Với bạn Trần Văn E tại thư viện trường</p>
+            </div>
+            <div class="activity-date">2 ngày trước</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Ăn trưa cùng bạn</h4>
+              <p>Quán cơm gần trường</p>
+            </div>
+            <div class="activity-date">5 ngày trước</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Tham gia workshop</h4>
+              <p>Workshop về khởi nghiệp tại trường</p>
+            </div>
+            <div class="activity-date">1 tuần trước</div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+          <h2 class="section-title">Đánh giá từ bạn đồng hành</h2>
+
+          <div class="review-item">
+            <div class="review-header">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face"
+                alt="Trần Văn E"
+                class="reviewer-avatar"
+              />
+              <div class="reviewer-info">
+                <h4>Trần Văn E</h4>
+                <div class="review-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="review-text">
+              Bạn B rất nhiệt tình và có kiến thức tốt. Buổi học nhóm rất hiệu
+              quả và vui vẻ. Chắc chắn sẽ đồng hành cùng bạn lần nữa!
+            </p>
+            <div class="review-date">3 ngày trước</div>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face"
+                alt="Lê Văn F"
+                class="reviewer-avatar"
+              />
+              <div class="reviewer-info">
+                <h4>Lê Văn F</h4>
+                <div class="review-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="review-text">
+              Bạn đồng hành rất đúng giờ và chu đáo. Đã cùng nhau tham gia nhiều
+              hoạt động thú vị. Rất recommend!
+            </p>
+            <div class="review-date">1 tuần trước</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn-primary" onclick="sendInvitation()">
+            <i class="fas fa-paper-plane"></i>
+            Gửi lời mời đồng hành
+          </button>
+          <button class="btn-secondary" onclick="startChat()">
+            <i class="fas fa-comment"></i>
+            Nhắn tin
+          </button>
+          <button class="btn-danger" onclick="reportUser()">
+            <i class="fas fa-flag"></i>
+            Báo cáo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample buddy data
+      const buddyData = {
+        1: {
+          name: "Nguyễn Thị B",
+          university: "Đại học Kinh tế Quốc dân",
+          avatar:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face",
+          rating: 4.9,
+          totalReviews: 23,
+          activities: 15,
+          buddies: 8,
+          responseRate: 95,
+          joinDate: 6,
+          bio: "Xin chào! Tôi là sinh viên năm 2 ngành Kinh tế tại Đại học Kinh tế Quốc dân. Tôi thích học nhóm và chia sẻ kiến thức với mọi người. Tôi luôn sẵn sàng giúp đỡ các bạn trong việc học tập và cùng nhau phát triển. Ngoài ra, tôi cũng thích khám phá ẩm thực và tham gia các sự kiện thú vị. Rất mong được đồng hành cùng các bạn!",
+          interests: ["học nhóm", "ăn uống", "sự kiện", "giải trí"],
+        },
+        2: {
+          name: "Lê Văn C",
+          university: "Đại học Bách Khoa Hà Nội",
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
+          rating: 4.2,
+          totalReviews: 18,
+          activities: 22,
+          buddies: 12,
+          responseRate: 88,
+          joinDate: 8,
+          bio: "Chào các bạn! Tôi là sinh viên năm 3 ngành Công nghệ thông tin. Tôi đam mê thể thao và công nghệ. Thích chơi bóng đá, chạy bộ và tham gia các sự kiện công nghệ. Mong được kết nối với các bạn có cùng sở thích!",
+          interests: ["thể thao", "sự kiện", "du lịch"],
+        },
+        3: {
+          name: "Phạm Thị D",
+          university: "Đại học Quốc gia Hà Nội",
+          avatar:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face",
+          rating: 4.8,
+          totalReviews: 31,
+          activities: 28,
+          buddies: 15,
+          responseRate: 92,
+          joinDate: 10,
+          bio: "Hello! Tôi là sinh viên năm 4 ngành Ngoại ngữ. Tôi thích khám phá ẩm thực và du lịch. Mong được chia sẻ những trải nghiệm thú vị với các bạn!",
+          interests: ["ăn uống", "du lịch", "shopping"],
+        },
+      };
+
+      // Load buddy data based on URL parameter
+      function loadBuddyData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const buddyId = urlParams.get("id") || "1";
+        const buddy = buddyData[buddyId];
+
+        if (buddy) {
+          document.getElementById("buddyName").textContent = buddy.name;
+          document.getElementById("buddyUniversity").textContent =
+            buddy.university;
+          document.getElementById("buddyAvatar").src = buddy.avatar;
+          document.getElementById(
+            "buddyRating"
+          ).textContent = `${buddy.rating} (${buddy.totalReviews} đánh giá)`;
+          document.getElementById("buddyBio").textContent = buddy.bio;
+          document.getElementById("totalActivities").textContent =
+            buddy.activities;
+          document.getElementById("totalBuddies").textContent = buddy.buddies;
+          document.getElementById(
+            "responseRate"
+          ).textContent = `${buddy.responseRate}%`;
+          document.getElementById("joinDate").textContent = buddy.joinDate;
+
+          // Update stars
+          const starsContainer = document.getElementById("buddyStars");
+          starsContainer.innerHTML = "";
+          for (let i = 0; i < 5; i++) {
+            const star = document.createElement("i");
+            star.className =
+              i < Math.floor(buddy.rating) ? "fas fa-star" : "far fa-star";
+            starsContainer.appendChild(star);
+          }
+        }
+      }
+
+      function sendInvitation() {
+        const buddyName = document.getElementById("buddyName").textContent;
+        alert(`Đã gửi lời mời đồng hành đến ${buddyName}!`);
+      }
+
+      function startChat() {
+        const buddyName = document.getElementById("buddyName").textContent;
+        alert(`Bắt đầu chat với ${buddyName}!`);
+        window.location.href = "chat.html";
+      }
+
+      function reportUser() {
+        if (confirm("Bạn có chắc chắn muốn báo cáo người dùng này?")) {
+          alert(
+            "Cảm ơn bạn đã báo cáo. Chúng tôi sẽ xem xét và xử lý sớm nhất có thể."
+          );
+        }
+      }
+
+      // Mobile navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active");
+          });
+        }
+
+        // Load buddy data
+        loadBuddyData();
+      });
+    </script>
+  </body>
+</html>

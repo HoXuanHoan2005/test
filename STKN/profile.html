@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ - UniMate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8fafc;
+      }
+
+      .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+      }
+
+      .profile-sidebar {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+      }
+
+      .profile-avatar {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .profile-avatar img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #6366f1;
+        margin-bottom: 1rem;
+      }
+
+      .profile-avatar .upload-btn {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: background 0.3s ease;
+      }
+
+      .profile-avatar .upload-btn:hover {
+        background: #4f46e5;
+      }
+
+      .profile-info h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+      }
+
+      .profile-info .university {
+        color: #6b7280;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .profile-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 10px;
+      }
+
+      .stat-item .number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #6366f1;
+      }
+
+      .stat-item .label {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .profile-badges {
+        margin-bottom: 2rem;
+      }
+
+      .profile-badges h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        background: #f0f9ff;
+        color: #0369a1;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        margin: 0.25rem;
+      }
+
+      .badge i {
+        margin-right: 0.5rem;
+      }
+
+      .profile-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .profile-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .profile-card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .edit-btn {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: background 0.3s ease;
+      }
+
+      .edit-btn:hover {
+        background: #4f46e5;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .interests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .interest-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .interest-item:hover {
+        border-color: #6366f1;
+        background: #f0f9ff;
+      }
+
+      .interest-item.selected {
+        border-color: #6366f1;
+        background: #f0f9ff;
+      }
+
+      .interest-item input[type="checkbox"] {
+        margin-right: 0.75rem;
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+      }
+
+      .activity-icon {
+        width: 50px;
+        height: 50px;
+        background: #6366f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1rem;
+      }
+
+      .activity-info h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+      }
+
+      .activity-info p {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .activity-date {
+        margin-left: auto;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .save-btn {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background 0.3s ease;
+      }
+
+      .save-btn:hover {
+        background: #059669;
+      }
+
+      .cancel-btn {
+        background: #6b7280;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-right: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      .cancel-btn:hover {
+        background: #4b5563;
+      }
+
+      .btn-group {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .profile-container {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .interests-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>UniMate</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="login.html">Đăng nhập</a></li>
+          <li><a href="find.html">Tìm bạn đồng hành</a></li>
+          <li><a href="profile.html" class="active">Hồ sơ</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+        </ul>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <!-- Profile Sidebar -->
+      <div class="profile-sidebar">
+        <div class="profile-avatar">
+          <img
+            src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=120&h=120&fit=crop&crop=face"
+            alt="Profile Avatar"
+            id="profileAvatar"
+          />
+          <br />
+          <button
+            class="upload-btn"
+            onclick="document.getElementById('avatarInput').click()"
+          >
+            <i class="fas fa-camera"></i> Thay đổi ảnh
+          </button>
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            style="display: none"
+          />
+        </div>
+
+        <div class="profile-info">
+          <h2 id="profileName">Nguyễn Văn A</h2>
+          <p class="university" id="profileUniversity">
+            Đại học Bách Khoa Hà Nội
+          </p>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="number">4.8</div>
+            <div class="label">Đánh giá</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">25</div>
+            <div class="label">Hoạt động</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">12</div>
+            <div class="label">Bạn đồng hành</div>
+          </div>
+          <div class="stat-item">
+            <div class="number">98%</div>
+            <div class="label">Uy tín</div>
+          </div>
+        </div>
+
+        <div class="profile-badges">
+          <h3>Danh hiệu</h3>
+          <div class="badge">
+            <i class="fas fa-star"></i>
+            Thành viên tin cậy
+          </div>
+          <div class="badge">
+            <i class="fas fa-trophy"></i>
+            Đồng hành tích cực
+          </div>
+          <div class="badge">
+            <i class="fas fa-heart"></i>
+            Được yêu thích
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Main Content -->
+      <div class="profile-main">
+        <!-- Personal Information -->
+        <div class="profile-card">
+          <h3>
+            Thông tin cá nhân
+            <button class="edit-btn" onclick="toggleEdit('personalInfo')">
+              <i class="fas fa-edit"></i> Chỉnh sửa
+            </button>
+          </h3>
+
+          <div id="personalInfo">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Họ và tên</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  value="Nguyễn Văn A"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  value="nguyenvana@email.com"
+                  readonly
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="tel" id="phone" value="0123456789" readonly />
+              </div>
+              <div class="form-group">
+                <label>Trường đại học</label>
+                <input
+                  type="text"
+                  id="university"
+                  value="Đại học Bách Khoa Hà Nội"
+                  readonly
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Chuyên ngành</label>
+                <input
+                  type="text"
+                  id="major"
+                  value="Công nghệ thông tin"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label>Năm học</label>
+                <select id="year" disabled>
+                  <option value="1">Năm 1</option>
+                  <option value="2">Năm 2</option>
+                  <option value="3" selected>Năm 3</option>
+                  <option value="4">Năm 4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Giới thiệu bản thân</label>
+              <textarea id="bio" readonly>
+Xin chào! Tôi là sinh viên năm 3 ngành Công nghệ thông tin tại Đại học Bách Khoa Hà Nội. Tôi thích học nhóm, chơi thể thao và khám phá những điều mới. Rất mong được kết nối với các bạn!</textarea
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Interests and Availability -->
+        <div class="profile-card">
+          <h3>
+            Sở thích và thời gian rảnh
+            <button class="edit-btn" onclick="toggleEdit('interests')">
+              <i class="fas fa-edit"></i> Chỉnh sửa
+            </button>
+          </h3>
+
+          <div id="interests">
+            <div class="form-group">
+              <label>Hoạt động quan tâm</label>
+              <div class="interests-grid">
+                <div class="interest-item selected">
+                  <input type="checkbox" checked />
+                  <i class="fas fa-book"></i>
+                  <span>Học nhóm</span>
+                </div>
+                <div class="interest-item selected">
+                  <input type="checkbox" checked />
+                  <i class="fas fa-utensils"></i>
+                  <span>Ăn uống</span>
+                </div>
+                <div class="interest-item">
+                  <input type="checkbox" />
+                  <i class="fas fa-dumbbell"></i>
+                  <span>Thể thao</span>
+                </div>
+                <div class="interest-item selected">
+                  <input type="checkbox" checked />
+                  <i class="fas fa-calendar-alt"></i>
+                  <span>Sự kiện</span>
+                </div>
+                <div class="interest-item">
+                  <input type="checkbox" />
+                  <i class="fas fa-shopping-bag"></i>
+                  <span>Shopping</span>
+                </div>
+                <div class="interest-item">
+                  <input type="checkbox" />
+                  <i class="fas fa-music"></i>
+                  <span>Giải trí</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Thời gian rảnh</label>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ngày trong tuần</label>
+                  <select id="weekdays" disabled>
+                    <option value="evenings">Buổi tối</option>
+                    <option value="afternoons" selected>Buổi chiều</option>
+                    <option value="mornings">Buổi sáng</option>
+                    <option value="weekends">Cuối tuần</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Cuối tuần</label>
+                  <select id="weekends" disabled>
+                    <option value="saturday">Thứ 7</option>
+                    <option value="sunday" selected>Chủ nhật</option>
+                    <option value="both">Cả hai ngày</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="profile-card">
+          <h3>Hoạt động gần nhất</h3>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Học nhóm môn Lập trình</h4>
+              <p>Với bạn Nguyễn Thị B tại thư viện</p>
+            </div>
+            <div class="activity-date">2 ngày trước</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Ăn trưa cùng bạn</h4>
+              <p>Quán cơm gần trường</p>
+            </div>
+            <div class="activity-date">5 ngày trước</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="activity-info">
+              <h4>Tham gia workshop</h4>
+              <p>Workshop về AI tại trường</p>
+            </div>
+            <div class="activity-date">1 tuần trước</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Toggle edit mode
+      function toggleEdit(sectionId) {
+        const section = document.getElementById(sectionId);
+        const inputs = section.querySelectorAll("input, textarea, select");
+        const editBtn = section.parentElement.querySelector(".edit-btn");
+
+        if (inputs[0].readOnly) {
+          // Enable edit mode
+          inputs.forEach((input) => {
+            input.readOnly = false;
+            input.disabled = false;
+            input.style.borderColor = "#6366f1";
+          });
+
+          editBtn.innerHTML = '<i class="fas fa-save"></i> Lưu';
+          editBtn.onclick = () => saveChanges(sectionId);
+
+          // Show save/cancel buttons
+          showSaveButtons(sectionId);
+        } else {
+          // Disable edit mode
+          inputs.forEach((input) => {
+            input.readOnly = true;
+            input.disabled = true;
+            input.style.borderColor = "#e5e7eb";
+          });
+
+          editBtn.innerHTML = '<i class="fas fa-edit"></i> Chỉnh sửa';
+          editBtn.onclick = () => toggleEdit(sectionId);
+
+          // Hide save/cancel buttons
+          hideSaveButtons(sectionId);
+        }
+      }
+
+      function showSaveButtons(sectionId) {
+        const section = document.getElementById(sectionId);
+        let btnGroup = section.querySelector(".btn-group");
+
+        if (!btnGroup) {
+          btnGroup = document.createElement("div");
+          btnGroup.className = "btn-group";
+          btnGroup.innerHTML = `
+                    <button class="cancel-btn" onclick="cancelEdit('${sectionId}')">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                    <button class="save-btn" onclick="saveChanges('${sectionId}')">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+                `;
+          section.appendChild(btnGroup);
+        }
+      }
+
+      function hideSaveButtons(sectionId) {
+        const section = document.getElementById(sectionId);
+        const btnGroup = section.querySelector(".btn-group");
+        if (btnGroup) {
+          btnGroup.remove();
+        }
+      }
+
+      function cancelEdit(sectionId) {
+        // Reset form values (in real app, you'd fetch from server)
+        toggleEdit(sectionId);
+      }
+
+      function saveChanges(sectionId) {
+        // Show loading
+        const saveBtn = document.querySelector(`#${sectionId} .save-btn`);
+        const originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Đang lưu...';
+        saveBtn.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          alert("Đã lưu thay đổi thành công!");
+          toggleEdit(sectionId);
+          saveBtn.innerHTML = originalText;
+          saveBtn.disabled = false;
+        }, 1500);
+      }
+
+      // Avatar upload
+      document
+        .getElementById("avatarInput")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              document.getElementById("profileAvatar").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      // Interest selection
+      document.querySelectorAll(".interest-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          const checkbox = this.querySelector('input[type="checkbox"]');
+          checkbox.checked = !checkbox.checked;
+
+          if (checkbox.checked) {
+            this.classList.add("selected");
+          } else {
+            this.classList.remove("selected");
+          }
+        });
+      });
+
+      // Mobile navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

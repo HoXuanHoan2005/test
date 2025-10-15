@@ -1,0 +1,128 @@
+2. Xây dựng sản phẩm mẫu (Căn cứ các vấn đề xác định cần giải quyết cho các nhóm KHMT ở tuần trước, nhóm xây dựng sản phẩm mẫu gồm các tính năng cơ bản, khác biệt để phục vụ khách hàng) Đầu tiên, nhóm chọn xây dựng trên nền tảng APP hay Web, sau đó, xây dựng các hình ảnh diễn giải quy trình cung cấp điểm khác biệt đó, giúp khách hàng giải quyết vấn đề của mình một cách hiệu quả hơn. hãy làm với đề tài Dịch vụ “Thuê Bạn Đồng Hành Sinh Viên”
+1. Trang chủ (Home Page)
+
+🔹 Mục đích: Giới thiệu tổng quan về UniMate, giá trị dịch vụ và kêu gọi hành động (CTA: “Tìm bạn đồng hành ngay”).
+🔹 Nội dung chính:
+
+Logo, slogan, menu điều hướng
+
+Banner giới thiệu (“Kết nối sẻ chia – Đồng hành mỗi ngày”)
+
+Mô tả ngắn về dịch vụ
+
+Các nút: “Đăng ký”, “Đăng nhập”, “Khám phá bạn đồng hành”
+
+Footer: liên hệ, mạng xã hội, email hỗ trợ
+
+📘 Ví dụ URL:
+
+/index.php
+
+2. Trang đăng ký / đăng nhập (Register / Login)
+
+🔹 Mục đích: Cho phép sinh viên tạo tài khoản hoặc đăng nhập hệ thống.
+🔹 Yêu cầu:
+
+Form đăng ký: họ tên, email, trường học, mật khẩu, upload ảnh thẻ SV
+
+Xác minh email hoặc thẻ sinh viên (có thể mô phỏng)
+
+Đăng nhập bằng tài khoản đã tạo
+
+📘 Ví dụ URL:
+
+/register.php  
+/login.php
+
+3. Trang hồ sơ người dùng (User Profile)
+
+🔹 Mục đích: Quản lý thông tin cá nhân, hiển thị điểm uy tín và sở thích.
+🔹 Thông tin hiển thị:
+
+Ảnh đại diện, tên, trường
+
+Giới thiệu bản thân, sở thích, thời gian rảnh
+
+Nút “Chỉnh sửa hồ sơ”
+
+Danh hiệu: Huy hiệu tin cậy / số sao / hoạt động gần nhất
+
+📘 Ví dụ URL:
+
+/profile.php
+
+4. Trang tìm kiếm bạn đồng hành (Find Buddy)
+
+🔹 Mục đích: Tìm bạn phù hợp theo nhu cầu.
+🔹 Tính năng:
+
+Bộ lọc (mục đích đồng hành: học nhóm, thể thao, sự kiện, du lịch...)
+
+Lọc theo khu vực, thời gian rảnh
+
+Gợi ý “match” tự động dựa trên hồ sơ
+
+Danh sách kết quả tìm kiếm có nút “Xem chi tiết”
+
+📘 Ví dụ URL:
+
+/find.php
+
+5. Trang chi tiết bạn đồng hành (Buddy Detail)
+
+🔹 Mục đích: Hiển thị thông tin chi tiết của người dùng khác mà bạn muốn kết nối.
+🔹 Thông tin hiển thị:
+
+Ảnh, giới thiệu, đánh giá, hoạt động tham gia
+
+Nút “Gửi lời mời đồng hành” hoặc “Nhắn tin”
+
+📘 Ví dụ URL:
+
+/buddy.php?id=123
+
+6. Trang chat (Messaging Page)
+
+🔹 Mục đích: Cho phép hai sinh viên đã kết nối trò chuyện, hẹn lịch, chia sẻ vị trí.
+🔹 Tính năng:
+
+Giao diện nhắn tin 2 chiều
+
+Nút “Tạo lịch hẹn”
+
+Tích hợp gợi ý an toàn (AI chatbot mini hoặc hướng dẫn ngắn)
+
+📘 Ví dụ URL:
+
+/chat.php
+
+7. Trang đánh giá sau khi đồng hành (Feedback Page)
+
+🔹 Mục đích: Người dùng đánh giá bạn đồng hành sau mỗi hoạt động.
+🔹 Nội dung:
+
+Chấm điểm (1–5 sao)
+
+Nhận xét ngắn (“Thân thiện”, “Đúng giờ”, “Hòa đồng”...)
+
+Hệ thống tự tính điểm uy tín
+
+📘 Ví dụ URL:
+
+/feedback.php
+
+8. Trang giới thiệu và liên hệ (About & Contact)
+
+🔹 Mục đích: Giới thiệu đội ngũ sáng lập, tầm nhìn, thông tin liên hệ, hỗ trợ.
+🔹 Nội dung:
+
+Giới thiệu nhóm phát triển UniMate
+
+Email hỗ trợ, form liên hệ
+
+Các liên kết mạng xã hội
+
+📘 Ví dụ URL:
+
+/about.php  
+/contact.php
